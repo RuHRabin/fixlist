@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────
 //  Fixlist settings. This is the only file you need to edit.
-//  Everything else works as-is. See DEPLOY.md for where each key comes from (all free).
+//  Everything else works as-is. See "Run your own copy" in README.md for where each key comes from (all free).
 // ─────────────────────────────────────────────────────────────
 window.FIXLIST = {
   // where the site lives once deployed (used for share links, sitemap and SEO)
@@ -15,11 +15,11 @@ window.FIXLIST = {
   },
 
   // Google PageSpeed Insights API key (free, 25,000 checks a day).
-  // Leave empty to use Google's shared quota, which often runs out. Get a key: DEPLOY.md, step 2.
+  // Leave empty to use Google's shared quota, which often runs out. How to get and restrict one: README.md.
   psiKey: 'AIzaSyC0iazoCiaMQc-BhkvKRJoB9Aj9e6qHeFc',
 
   // Web3Forms access key (free, 250 messages a month) so the hire form emails you.
-  // Leave empty and the form opens the visitor's email app instead. DEPLOY.md, step 3.
+  // Leave empty and the form opens the visitor's email app instead. See README.md.
   web3formsKey: '',
 
   // what you sell. shown on the site and used in the cold emails. change freely.
