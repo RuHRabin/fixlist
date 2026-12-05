@@ -16,7 +16,7 @@ window.FIXLIST = {
 
   // Google PageSpeed Insights API key (free, 25,000 checks a day).
   // Leave empty to use Google's shared quota, which often runs out. Get a key: DEPLOY.md, step 2.
-  psiKey: '',
+  psiKey: 'AIzaSyC0iazoCiaMQc-BhkvKRJoB9Aj9e6qHeFc',
 
   // Web3Forms access key (free, 250 messages a month) so the hire form emails you.
   // Leave empty and the form opens the visitor's email app instead. DEPLOY.md, step 3.
