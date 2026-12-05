@@ -185,9 +185,10 @@ function analyse(data, strategy) {
 const VERDICT = { A: 'Your site is in great shape.', B: 'Good, with a few quick wins.', C: 'Okay, but it’s costing you visitors.', D: 'Slow enough that many visitors will leave.', F: 'Many visitors will give up before it loads.' };
 const tone = (v) => v == null ? '' : v >= 90 ? 'ok' : v >= 50 ? 'mid' : 'bad';
 const RINGS = [['perf', 'Speed', 'How fast it loads'], ['seo', 'Google', 'Search basics'], ['a11y', 'Access', 'Easy for everyone'], ['bp', 'Safety', 'Security & quality']];
-function ringSVG(v) {
-  const C2 = 2 * Math.PI * 34, off = v == null ? C2 : C2 * (1 - v / 100);
-  return `<svg viewBox="0 0 80 80" aria-hidden="true" class="c-${tone(v)}"><circle class="tr" cx="40" cy="40" r="34"/><circle class="vl" cx="40" cy="40" r="34" stroke-dasharray="${C2.toFixed(1)}" stroke-dashoffset="${reduce ? off.toFixed(1) : C2.toFixed(1)}" data-off="${off.toFixed(1)}"/><text x="40" y="41">${v == null ? '–' : v}</text></svg>`;
+function ringDial(v) {
+  // a CSS conic-gradient dial (no SVG): --v animates from 0 to the score
+  const n = v == null ? 0 : v;
+  return `<div class="dial c-${tone(v)}" aria-hidden="true" data-v="${n}" style="--v:${reduce ? n : 0}"><span>${v == null ? '–' : v}</span></div>`;
 }
 function vitalCard(lbl, f, labV, kind) {
   const val = f ? f.v : labV; if (val == null) return '';
@@ -211,7 +212,7 @@ function renderReport(m, opt = {}) {
     <div>
       <p class="rp-url">${m.strategy === 'desktop' ? 'Computer' : 'Phone'} test · ${opt.sample ? esc(m.host) : `<a href="${esc(m.url)}" target="_blank" rel="noopener nofollow">${esc(m.host)}</a>`} · ${new Date(m.when).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}</p>
       <div class="verdict"><span class="grade" aria-label="Grade ${m.grade}">${m.grade}</span><div><h2 id="rep-h">${VERDICT[m.grade]}</h2><p>${lcpLine} Overall score ${m.overall} out of 100.</p></div></div>
-      <div class="rings">${RINGS.map(([k, n, s]) => `<div class="ring">${ringSVG(m.scores[k])}<b>${n}</b><span>${s}</span></div>`).join('')}</div>
+      <div class="rings">${RINGS.map(([k, n, s]) => `<div class="ring">${ringDial(m.scores[k])}<b>${n}</b><span>${s}</span></div>`).join('')}</div>
       <div class="rp-actions"><button class="btn y" type="button" data-act="fix">Get this fixed</button><button class="btn line" type="button" data-act="share">Copy share link</button><button class="btn line" type="button" data-act="email">Write a cold email</button><button class="btn line" type="button" data-act="print">Save as PDF</button></div>
       <p class="note" id="actstat" role="status"></p>
     </div>
@@ -228,7 +229,7 @@ function renderReport(m, opt = {}) {
   <section class="cta"><div><h2>Want these fixed?</h2><p>${esc(price.name)} from ${esc(price.price)}, usually done in ${esc(price.days)} days.</p></div><button class="btn y" type="button" data-act="fix">Get a quote</button></section>
   ${C.adsenseClient ? `<div class="adslot"><ins class="adsbygoogle" style="display:block" data-ad-client="${esc(C.adsenseClient)}" data-ad-format="auto" data-full-width-responsive="true"></ins></div>` : ''}`;
   R.hidden = false;
-  requestAnimationFrame(() => requestAnimationFrame(() => $$('.ring .vl', R).forEach((c) => { c.style.strokeDashoffset = c.dataset.off; })));
+  requestAnimationFrame(() => requestAnimationFrame(() => $$('.ring .dial', R).forEach((c) => { c.style.setProperty('--v', c.dataset.v); })));
   if (C.adsenseClient) loadAds();
   if (!opt.sample) { const hw = $('#hw'); if (hw && !hw.value) hw.value = m.url; }
   if (opt.scroll !== false) { R.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); R.focus({ preventScroll: true }); }

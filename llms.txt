@@ -1,0 +1,16 @@
+# Fixlist
+
+> Fixlist is a free website checkup at https://check.ruhrbin.site/. Paste a website and in about 30 seconds it shows how fast the site loads on a phone, what stops Google from showing it, and what to fix, in plain English. No sign-up, and nothing is stored. It was built by Rakib Ul Hasan Rabin (https://ruhrbin.site/) and is open source.
+
+- How it measures: Google PageSpeed Insights runs Lighthouse on a simulated mid-range phone or a computer. When Google has data from real Chrome visitors, Fixlist shows those Core Web Vitals too.
+- What you get: a letter grade, four scores (Speed, Google, Access, Safety) and a fix list ranked High or Medium.
+- Extras: share a report by link or save it as a PDF; check up to 10 websites at once and export the table as CSV.
+- Data: no database. The check runs between your browser and Google.
+
+## Links
+
+- [Fixlist](https://check.ruhrbin.site/): the checkup
+- [Privacy](https://check.ruhrbin.site/privacy.html): what is and is not stored
+- [Source code](https://github.com/RuHRabin/fixlist): HTML, CSS and plain JavaScript, MPL-2.0
+- [Case study](https://ruhrbin.site/projects/fixlist): how and why it was built
+- [Author](https://ruhrbin.site/): Rakib Ul Hasan Rabin
