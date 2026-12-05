@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixlist – Free website checkup: why your site loses customers</title>
+<meta name="description" content="Free website checkup in about 30 seconds. See how fast your site loads on a phone, what stops Google from showing it, and exactly what to fix, in plain English. No sign-up.">
+<link rel="canonical" href="https://check.ruhrbin.site/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#101418">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fixlist">
+<meta property="og:title" content="Fixlist – Free website checkup in plain English">
+<meta property="og:description" content="Paste your website, get a grade, a phone screenshot and a ranked fix list in about 30 seconds. Free, no sign-up.">
+<meta property="og:url" content="https://check.ruhrbin.site/">
+<meta property="og:image" content="https://check.ruhrbin.site/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fixlist website checkup report with a grade, four scores and a fix list">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://www.googleapis.com" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","@id":"https://check.ruhrbin.site/#app","name":"Fixlist","url":"https://check.ruhrbin.site/","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","description":"Free website checkup that measures mobile speed, Google search basics, accessibility and security, then explains what to fix in plain English. Includes a batch checker and outreach email writer for freelancers.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"creator":{"@id":"https://ruhrbin.site/#person"},"featureList":["Mobile and desktop speed test powered by Google Lighthouse","Plain-English fix list ranked by impact","Real-visitor Core Web Vitals when Google has them","Shareable report links","Batch checks for up to 10 websites","Outreach email writer for freelancers"]},
+{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site","jobTitle":"Web & Python developer"},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is Fixlist free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Checks are free with no sign-up and no limit for normal use. If you want help fixing what it finds, you can hire the developer who built it, but you never have to."}},
+{"@type":"Question","name":"How does Fixlist test my website?","acceptedAnswer":{"@type":"Answer","text":"It asks Google's PageSpeed Insights to load your page on a simulated mid-range phone (or a computer) using Lighthouse, the same engine built into Chrome. When Google has data from real Chrome visitors to your site, that is shown too."}},
+{"@type":"Question","name":"What is a good website speed?","acceptedAnswer":{"@type":"Answer","text":"Google treats a page as good when its main content appears within 2.5 seconds, it reacts to taps within 200 milliseconds and nothing jumps around while loading (a layout shift score of 0.1 or less)."}},
+{"@type":"Question","name":"Why does my score change each time I check?","acceptedAnswer":{"@type":"Answer","text":"Every test loads your site again over the internet, so server load, ads and network timing move the score a few points. Look at the trend and the fix list rather than a single number."}},
+{"@type":"Question","name":"Do you store my website or report?","acceptedAnswer":{"@type":"Answer","text":"No. The check runs between your browser and Google. Fixlist has no database, and nothing is saved except settings you choose to keep in your own browser."}}]}
+]}
+</script>
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+
+<header class="top"><div class="wrap topin">
+  <a class="logo" href="./" aria-label="Fixlist home"><span class="mark" aria-hidden="true">✓</span>Fixlist</a>
+  <nav aria-label="Main"><a href="#check">Check a site</a><a href="#leads">For freelancers</a><a href="#hire">Get it fixed</a><a href="#faq">FAQ</a></nav>
+</div></header>
+
+<main id="main">
+<section class="band hero" id="check"><div class="wrap heroin">
+  <div class="hcopy">
+    <p class="kick">Free website checkup · about 30 seconds</p>
+    <h1>Find out why your website is losing customers.</h1>
+    <p class="lead">Paste your website. You’ll see how it looks and loads on a real phone, what stops Google from showing it, and a fix list in plain English. No sign-up.</p>
+    <form class="checkf" id="checkf" novalidate>
+      <label class="sr" for="u">Website address</label>
+      <div class="urlbox"><input id="u" name="u" type="url" inputmode="url" autocomplete="url" placeholder="yourbusiness.com" required spellcheck="false"><button class="btn y" id="go" type="submit">Check my site</button></div>
+      <div class="opts" role="radiogroup" aria-label="Test as">
+        <label class="seg"><input type="radio" name="s" value="mobile" checked><span>On a phone</span></label>
+        <label class="seg"><input type="radio" name="s" value="desktop"><span>On a computer</span></label>
+        <button type="button" class="linkbtn" id="demo">or see a sample report</button>
+      </div>
+      <p class="ferr" id="ferr" role="alert" hidden></p>
+    </form>
+    <p class="note trust">Measured with Google Lighthouse, the same engine as Chrome’s own audit. Nothing is stored.</p>
+  </div>
+  <button type="button" class="preview" id="preview" aria-label="Open the sample report">
+    <span class="pv-top"><span class="pv-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>sunrise-dental.example</span></span>
+    <span class="pv-grade"><b>C</b><span><strong>5.4 s</strong> before the main content shows on a phone</span></span>
+    <span class="pv-rings"><span><i style="--v:41;--c:var(--bad)"></i>Speed</span><span><i style="--v:83;--c:var(--mid)"></i>Google</span><span><i style="--v:76;--c:var(--mid)"></i>Access</span><span><i style="--v:96;--c:var(--ok)"></i>Safety</span></span>
+    <span class="pv-list"><span><em class="chip bad">High</em>Photos are 3.4 MB larger than needed</span><span><em class="chip bad">High</em>Page waits on 4 files before showing anything</span><span><em class="chip mid">Medium</em>No description for Google results</span></span>
+    <span class="pv-tag">Sample report · click to open</span>
+  </button>
+</div></section>
+
+<section class="wrap" id="run" aria-live="polite" hidden>
+  <div class="runbox">
+    <div class="run-head"><h2 class="runh" id="runh">Checking…</h2><span class="timer" id="timer">0 s</span></div>
+    <ol class="steps" id="steps">
+      <li>Opening the site on a mid-range phone</li><li>Timing how long the main content takes</li><li>Checking what Google can read</li><li>Testing buttons, contrast and labels</li><li>Writing your report in plain English</li>
+    </ol>
+    <div class="bar"><i id="barfill"></i></div>
+    <p class="note">Google loads the page for real, so this usually takes 15–40 seconds.</p>
+  </div>
+</section>
+
+<section class="report wrap" id="report" hidden tabindex="-1" aria-labelledby="rep-h"></section>
+
+<section class="band alt" id="leads"><div class="wrap">
+  <h2>For freelancers: find businesses that need you.</h2>
+  <p class="sub">Paste up to 10 websites you found on Google Maps or in a directory. Fixlist checks them one by one, ranks the worst first, and writes a personal cold email for each from its real report.</p>
+  <div class="leadgrid">
+    <div>
+      <label for="bl">Websites, one per line</label>
+      <textarea id="bl" rows="8" spellcheck="false" placeholder="joesbakery.com&#10;citydental.co.uk&#10;greenleaf-landscaping.com"></textarea>
+      <div class="row"><button class="btn" id="bgo" type="button">Check all</button><button class="btn line" id="bstop" type="button" hidden>Stop</button><span class="note" id="bstat"></span></div>
+    </div>
+    <div class="howto">
+      <h3>How to use this to get clients</h3>
+      <ol>
+        <li>Search Google Maps for a business type and city, like “dentist in Austin”.</li>
+        <li>Copy the websites into the box and check them.</li>
+        <li>Open the worst ones, click <b>Write email</b>, and add the owner’s email from their Contact page.</li>
+        <li>Send 10–20 personal emails a day. Follow up once after 3–4 days.</li>
+      </ol>
+      <p class="note">Only email business addresses that are published publicly, and always honour a “no thanks”.</p>
+    </div>
+  </div>
+  <div class="scroll"><table class="leadt" id="leadt" hidden>
+    <thead><tr><th>Website</th><th>Grade</th><th class="n">Speed</th><th class="n">Loads in</th><th>Biggest problem</th><th><span class="sr">Actions</span></th></tr></thead>
+    <tbody id="leadb"></tbody>
+  </table></div>
+  <div class="row" id="leadx" hidden><button class="btn line sm" id="csv" type="button">Download CSV</button><button class="btn line sm" id="csvc" type="button">Copy as CSV</button></div>
+</div></section>
+
+<section class="band" id="hire"><div class="wrap">
+  <h2>Want it fixed? I’ll do it for you.</h2>
+  <p class="sub" id="hire-sub">Fixed prices, no surprises. You pay half upfront and the rest when you’re happy with the before-and-after report.</p>
+  <div class="pk" id="pk"></div>
+  <form class="hiref" id="hiref" novalidate>
+    <h3>Tell me about your site</h3>
+    <div class="two"><div><label for="hn">Your name</label><input id="hn" name="name" autocomplete="name" required></div><div><label for="he">Email</label><input id="he" name="email" type="email" autocomplete="email" required></div></div>
+    <div class="two"><div><label for="hw">Website</label><input id="hw" name="website" type="url" inputmode="url" placeholder="yourbusiness.com"></div><div><label for="hp">What you need</label><select id="hp" name="package"></select></div></div>
+    <label for="hm">Anything else?</label><textarea id="hm" name="message" rows="3" placeholder="Deadline, what bothers you most, budget…"></textarea>
+    <input type="checkbox" name="botcheck" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="row"><button class="btn y" type="submit" id="hsend">Send</button><span class="note" id="hstat" role="status"></span></div>
+  </form>
+</div></section>
+
+<section class="band alt" id="faq"><div class="wrap faqw">
+  <h2>Questions</h2>
+  <details><summary>Is Fixlist free?</summary><p>Yes. Checks are free with no sign-up and no limit for normal use. If you want help fixing what it finds you can hire me, but you never have to.</p></details>
+  <details><summary>How does it test my website?</summary><p>It asks Google’s PageSpeed Insights to load your page on a simulated mid-range phone (or a computer) using Lighthouse, the same engine built into Chrome. When Google has data from real Chrome visitors to your site, you’ll see that too.</p></details>
+  <details><summary>What counts as fast?</summary><p>Google treats a page as good when its main content shows within 2.5 seconds, it reacts to taps within 200 milliseconds, and nothing jumps around while loading. Over 4 seconds for the main content is rated poor.</p></details>
+  <details><summary>Why does my score change each time?</summary><p>Every test loads your site again over the internet, so server load, ads and network timing move the score a few points. Watch the trend and the fix list rather than one number.</p></details>
+  <details><summary>Do you store my website or report?</summary><p>No. The check runs between your browser and Google, Fixlist has no database, and only settings you choose to keep are saved, in your own browser. See the <a href="privacy.html">privacy page</a>.</p></details>
+  <details><summary>I’m a freelancer. Can I send these reports to clients?</summary><p>Yes, that’s what the share link and the email writer are for. The link reruns the check live, so your prospect sees their own real numbers.</p></details>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap footin">
+  <p><b>Fixlist</b> is built by <a href="https://ruhrbin.site" id="ownerlink">Rakib Ul Hasan Rabin</a>. Measurements by Google PageSpeed Insights.</p>
+  <p><a href="privacy.html">Privacy</a> · <a href="#hire">Hire me</a> <span id="tip"></span></p>
+</div></footer>
+
+<div class="modal" id="mail" hidden>
+  <div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mail-h">
+    <div class="mhead"><h2 id="mail-h">Cold email</h2><button class="x" type="button" id="mclose" aria-label="Close">×</button></div>
+    <div class="mbody">
+      <div class="two"><div><label for="mto">Their email</label><input id="mto" type="email" placeholder="owner@business.com"></div><div><label for="mname">Their first name</label><input id="mname" placeholder="optional"></div></div>
+      <div class="two"><div><label for="mme">Your name</label><input id="mme"></div><div><label for="mprice">Your offer</label><select id="mprice"></select></div></div>
+      <label for="msub">Subject</label><input id="msub">
+      <label for="mtext">Email</label><textarea id="mtext" rows="13"></textarea>
+      <div class="row"><button class="btn y" type="button" id="mcopy">Copy email</button><a class="btn line" id="mopen" href="#">Open in mail app</a><span class="note" id="mstat" role="status"></span></div>
+      <p class="note">Change anything you like before sending. Personal notes get far more replies.</p>
+    </div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
