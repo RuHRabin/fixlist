@@ -52,7 +52,7 @@ Then open http://localhost:8000.
 
 ## Author
 
-Made by **Rakib Ul Hasan Rabin** ([ruhrbin.site](https://ruhrbin.site), [@RuHRabin](https://x.com/RuHRabin)). If you want a site that loads fast on phones and shows up on Google, see the [services and prices](https://ruhrbin.site/#services).
+Made by **Rakib Ul Hasan Rabin** ([ruhrbin.site](https://ruhrbin.site), [GitHub](https://github.com/RuHRabin), [X](https://x.com/RuHRabin)).
 
 ## License
 
